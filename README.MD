@@ -76,4 +76,3 @@ pip install -r requirements.txt
 
 Toutes listées dans requirements.txt.
 
-# ansible_maison
