@@ -1,0 +1,48 @@
+tasks:
+  - name: Installer Nginx
+    module: apt
+    params:
+      name: nginx
+      state: present
+
+  - name: Démarrer le service Nginx
+    module: service
+    params:
+      name: nginx
+      state: started
+
+  - name: Copier un fichier dans le home
+    module: copy
+    params:
+      src: ./assets/dummy.txt
+      dest: /home/orchestrator/dummy.txt
+
+  - name: Déplacer le fichier vers /tmp
+    module: command
+    params:
+      cmd: sudo mv /home/orchestrator/dummy.txt /tmp/dummy.txt
+
+  - name: Rendre un template dans le home
+    module: template
+    params:
+      src: ./templates/example_template.j2
+      dest: /home/orchestrator/example.conf
+      variables:
+        listen_port: 8000
+        server_name: localhost
+
+  - name: Déplacer le template vers /tmp
+    module: command
+    params:
+      cmd: sudo mv /home/orchestrator/example.conf /tmp/example.conf
+
+  - name: Exécuter une commande personnalisée
+    module: command
+    params:
+      cmd: echo "test" > /tmp/testfile
+
+  - name: Configurer un paramètre sysctl
+    module: sysctl
+    params:
+      name: net.core.somaxconn
+      value: 8192
